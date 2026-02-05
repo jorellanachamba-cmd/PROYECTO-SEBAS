@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrera de Pedagogía - UNL</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  
+  <style>
+    /* --- ESTILOS GENERALES Y DE ESTRUCTURA --- */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+    
+    body {
+        background-color: #f4f4f4;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    /* --- NAVEGACIÓN --- */
+    nav {
+        background-color: #ededed;
+        padding: 10px 30px;
+        border-bottom: 2px solid #ddd;
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    /* Estilo de los botones del menú */
+    .nav-btn {
+        text-decoration: none;
+        color: #333;
+        font-weight: bold;
+        padding: 10px 15px;
+        border-radius: 5px;
+        transition: 0.3s;
+        cursor: pointer;
+        border: none;
+        background: transparent;
+        font-size: 16px;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+        background-color: #134068;
+        color: white;
+    }
+
+    /* --- ESTILOS PARA EL SUBMENÚ (DROPDOWN) --- */
+    .dropdown {
+        position: relative;
+        display: inline-block;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: #f9f9f9;
+        min-width: 180px;
+        box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+        z-index: 100; /* Asegura que se vea sobre otros elementos */
+        top: 100%;
+        left: 0;
+        border-radius: 5px;
+    }
+
+    .dropdown-content button {
+        color: black;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        width: 100%;
+        text-align: left;
+        border: none;
+        background: none;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .dropdown-content button:hover {
+        background-color: #ddd;
+        color: #134068;
+    }
+
+    /* Mostrar el menú al pasar el mouse */
+    .dropdown:hover .dropdown-content {
+        display: block;
+    }
+    
+    .dropdown:hover .nav-btn {
+        background-color: #ddd; 
+    }
+
+    /* --- CONTENIDO PRINCIPAL --- */
+    main {
+        flex: 1;
+        background-color: white;
+        max-width: 1200px;
+        margin: 0 auto;
+        width: 100%;
+        box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        padding-bottom: 40px;
+    }
+
+    /* Clase para ocultar/mostrar secciones */
+    .seccion-contenido {
+        display: none; /* Oculto por defecto */
+        padding: 20px;
+        animation: fadeEffect 0.5s;
+    }
+
+    /* Animación de aparición */
+    @keyframes fadeEffect {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+
+    /* Imágenes responsivas */
+    img { max-width: 100%; height: auto; }
+
+    /* --- ESTILOS ESPECÍFICOS PARA LA SECCIÓN CENTRO --- */
+    .centro-grid {
+        display: flex; 
+        gap: 30px; 
+        flex-wrap: wrap; 
+        margin-bottom: 30px;
+    }
+    .card-institucional {
+        flex: 1; 
+        background-color: #e8f4fd; 
+        padding: 30px; 
+        border-radius: 15px; 
+        min-width: 300px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .servicios-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 15px;
+        list-style: none;
+    }
+    .servicios-list li {
+        padding: 8px 0;
+        border-bottom: 1px solid #ddd;
+        display: flex;
+        align-items: center;
+    }
+    .servicios-list li i {
+        color: #28a745;
+        margin-right: 10px;
+    }
+
+    /* Estilo para contenedor de video vertical (Canva) */
+    .video-container {
+        max-width: 400px; 
+        margin: 0 auto;
+    }
+
+  </style>
+</head> 
+<body> 
+
+    <header style="background-color: #134068; padding: 15px 30px; display: flex; align-items: center; gap: 30px; flex-wrap: wrap;">
+        <img src="logo unl.png" alt="UNL" style="height: 60px;">
+        <h2 style="height: auto; text-align: left; color: white; font-size: 1.2rem; flex: 1;">
+            CARRERA DE PEDAGOGÍA DE LAS CIENCIAS<br>
+            EXPERIMENTALES INFORMÁTICA
+        </h2>
+    </header> 
+
+    <nav>
+        <button class="nav-btn active" onclick="mostrarSeccion('inicio', this)">Inicio</button>
+        <button class="nav-btn" onclick="mostrarSeccion('centro', this)">Centro San Jerónimo Emiliani</button>
+        
+        <div class="dropdown">
+            <button class="nav-btn" style="cursor: default;">Cuentos <i class="fas fa-caret-down"></i></button>
+            <div class="dropdown-content">
+                <button onclick="mostrarSeccion('cuentos-virtuales', this)">Cuentos virtuales</button>
+                <button onclick="mostrarSeccion('actores', this)">Actores</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        
+        <div id="inicio" class="seccion-contenido" style="display: block;">
+            <h1 style="text-align: center; margin-top: 20px; color: #134068;">Bienvenido a nuestra página</h1>
+            <p style="text-align: center;">Explora información sobre nuestro Centro de acogimiento San Jerónimo Emiliani y un cuento educativo especial.</p>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 30px; flex-wrap: wrap;">
+                <div style="flex: 1; text-align: justify; min-width: 300px;">
+                    <h3 style="text-align: center; margin-bottom: 10px; font-size: 26px; color: #134068;">Ubicación</h3>
+                    <p style="line-height: 1.6;">
+                    Loja es una ciudad histórica ubicada en el sur de Ecuador, capital de la provincia del mismo nombre. Fue fundada en 1548 por el capitán español Alonso de Mercadillo y desde entonces ha conservado un carácter colonial y cultural muy marcado. Es conocida como la “Capital Musical y Cultural de Ecuador”, ya que la música y las artes forman parte esencial de su identidad. La ciudad acoge festivales, conciertos y tiene escuelas y museos dedicados a la música y a las expresiones artísticas.
+                    </p>
+                </div>
+                <div style="flex: 1; text-align: center;">
+                    <img src="loja.jpg" alt="Puerta de la ciudad" style="max-width: 65%; height: auto; border-radius: 30px; box-shadow: 0 8px 20px rgba(0,0,0,0.25);">
+                </div>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 30px; background-color: #f9f9f9; flex-wrap: wrap;">
+                <div style="flex: 1; text-align: justify; min-width: 300px;">
+                    <h3 style="text-align: center; margin-bottom: 10px; font-size: 26px; color: #134068;">SÍMBOLOS DE LA CIUDAD DE LOJA</h3>
+                    <p style="line-height: 1.6;">
+                        El Escudo simboliza el rol histórico y geográfico de Loja, Ecuador, como puerta a la Amazonía, destacando su conexión con la cuenca del Pacífico y la red hidrográfica del Amazonas. En reconocimiento a la lealtad de los lojanos al Gobierno español, el Rey Felipe II otorgó el título de "MUY NOBLE Y MUY LEAL CIUDAD DE LOJA" en 1567 y el Escudo de Armas en 1571.
+                    </p>
+                    <div style="line-height: 1.6; margin-top: 10px;">
+                        <p>• Campo Rojo: Sacrificio de los lojanos por la victoria.</p>
+                        <p>• Ciudad de Oro: Nobleza, riqueza y poder de Loja.</p>
+                        <p>• Ríos de Azul y Plata: Malacatos y Zamora, fuentes auríferas en la Colonia.</p>
+                        <p>• Gente de Guerra: Labor colonizadora y vigilancia de los lojanos.</p>
+                        <p>• Bandera Blanca con Armas Reales: Paz y lealtad de los lojanos.</p>
+                    </div>
+                </div>
+                <div style="flex: 1; text-align: right; display: flex; justify-content: center; align-items: center;">
+                    <img src="escudo.jpg" alt="escudo-loja" style="max-width: 65%; height: auto; border-radius: 30px; box-shadow: 0 8px 20px rgba(0,0,0,0.25);">
+                </div>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 30px; flex-wrap: wrap;">
+                <div style="flex: 1; text-align: justify; min-width: 300px;">
+                    <h3 style="text-align: center; margin-bottom: 10px; font-size: 26px; color: #134068;">Capital Musical y Cultural de Ecuador</h3>
+                    <p style="line-height: 1.6;"> 
+                    Es llamada la «capital musical y cultural del Ecuador» por su arquitectura, su diversidad cultural, su aporte a las artes, ciencias, música y letras ecuatorianas y por ser el lugar de nacimiento de muchos personajes ilustres de la sociedad ecuatoriana. La ciudad es el núcleo del área metropolitana de Loja, la cual está constituida además por ciudades y parroquias rurales cercanas.
+                    </p>
+                </div>
+                <div style="flex: 1; text-align: right; display: flex; justify-content: center; align-items: center;">
+                    <img src="loja.jpg" alt="loja musical" style="max-width: 65%; height: auto; border-radius: 30px; box-shadow: 0 8px 20px rgba(0,0,0,0.25);">
+                </div>
+            </div>
+        </div>
+
+        <div id="centro" class="seccion-contenido">
+            <h1 style="text-align: center; color: #134068; margin-bottom: 30px; border-bottom: 3px solid #f59e0b; display: inline-block;">Centro San Jerónimo Emiliani</h1>
+
+            <div style="background-color: #f8f9fa; padding: 30px; border-radius: 15px; margin-bottom: 30px; border-left: 5px solid #134068;">
+                <h3 style="color: #134068; font-size: 24px; margin-bottom: 15px;">OBJETIVO</h3>
+                <p style="text-align: justify; line-height: 1.6; font-size: 1.1rem;">
+                    Brindar acogimiento institucional y protección a los niños y niñas en las edades comprendidas entre <strong>0 a 12 años de edad</strong>, que han sido vulnerados sus derechos y se encuentran en estado de abandono, riesgo, maltrato físico y psicológico por parte de sus progenitores o familiares.
+                </p>
+            </div>
+
+            <div style="margin-bottom: 30px; text-align: center;">
+                <img src="san jeronimo.jpg" alt="Personal del Centro" style="max-width: 100%; height: auto; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 20px; max-height: 400px;">
+            </div>
+
+            <div class="centro-grid">
+                <div class="card-institucional">
+                    <h3 style="text-align: center; color: #134068; margin-bottom: 15px;">MISIÓN</h3>
+                    <p style="text-align: justify; line-height: 1.6;">
+                        Brindamos un servicio de calidad y calidez, a los niños y niñas en situación de riesgo, abandono, maltrato físico y psicológico, ofreciendo un ambiente armónico, saludable, acorde sus necesidades, en las que puedan desarrollar sus habilidades y destrezas, convirtiéndose en personas productivas para la sociedad.
+                    </p>
+                </div>
+
+                <div class="card-institucional">
+                    <h3 style="text-align: center; color: #134068; margin-bottom: 15px;">VISIÓN</h3>
+                    <p style="text-align: justify; line-height: 1.6;">
+                        Ser un centro que promueva y proteja la restitución de los derechos de niñas y niñas, y fortalecido con personal especializado, para velar por el desarrollo integral de los menores carentes de un entorno familiar adecuado.
+                    </p>
+                </div>
+            </div>
+
+            <div style="padding: 30px; border: 2px solid #134068; border-radius: 15px; background-color: white;">
+                <h3 style="text-align: center; color: #134068; font-size: 24px; margin-bottom: 20px;">SERVICIOS</h3>
+                
+                <div style="display: flex; gap: 30px; flex-wrap: wrap; align-items: center;">
+                    <div style="flex: 1; min-width: 300px;">
+                        <ul class="servicios-list" style="display: block;">
+                            <li><i class="fas fa-check-circle"></i> Ambiente de hogar, afectivo y seguro</li>
+                            <li><i class="fas fa-check-circle"></i> Alimentación completa y balanceada</li>
+                            <li><i class="fas fa-check-circle"></i> Control permanente de salud</li>
+                            <li><i class="fas fa-check-circle"></i> Atención odontológica</li>
+                            <li><i class="fas fa-check-circle"></i> Recreación y Acogimiento</li>
+                            <li><i class="fas fa-check-circle"></i> Apoyo psicológico y pedagógico</li>
+                            <li><i class="fas fa-check-circle"></i> Servicio Social y Educación</li>
+                            <li><i class="fas fa-check-circle"></i> Capacitación a los padres de familia</li>
+                            <li><i class="fas fa-check-circle"></i> Reinserción familiar</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="flex: 1; text-align: center; min-width: 300px;">
+                        <img src="casmul compañeros.jpg" alt="Actividades con niños" style="width: 100%; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="cuentos-virtuales" class="seccion-contenido">
+            
+            <h1 style="text-align: center; color: #134068; margin-bottom: 20px;">Video Cuento</h1>
+            <div class="video-container" style="max-width: 800px; margin: 0 auto;">
+    <iframe 
+        src="https://drive.google.com/file/d/10lMM57yo5y3YL8LxzV_1RXJ0QXdG62Pb/view?usp=sharing" 
+        width="100%" 
+        height="450" 
+        frameborder="0" 
+        allow="autoplay; encrypted-media" 
+        allowfullscreen
+        style="border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+    </iframe>
+</div>
+
+            <hr style="margin: 40px 0; border: 0; border-top: 2px solid #ddd;">
+
+            <h1 style="text-align: center; color: #134068; margin-bottom: 20px;">Cuento digital</h1>
+            <div style="text-align:center;">
+                <div style="position:relative;padding-top:max(60%,324px);width:100%;height:0;"><iframe style="position:absolute;border:none;width:100%;height:100%;left:0;top:0;" src="https://drive.google.com/file/d/1_zKd0uY8h06qYy9rtiNoV9tMiV5X2aLj/view?usp=sharing" title="CUENTO ACABADO" seamless="seamless" scrolling="no" frameborder="0" allowtransparency="true" allowfullscreen="true" ></iframe></div>
+            </div>
+        </div>
+
+        
+            </div>
+        </div>
+
+    </main>
+
+    <footer style="background-color: #134068; color: white; padding: 20px; font-family: Arial, sans-serif; margin-top: auto;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto;">
+
+            <div style="flex: 1 1 100px; text-align: center; margin-bottom: 20px;">
+                <img src="Imagen1 UNL.png" alt="Universidad Nacional de Loja" style="max-width: 20%; height: auto;">
+            </div>
+            
+            <div style="flex: 1 1 200px; font-size: 14px; line-height: 1.8;">
+                <strong>Ciudad Universitaria Guillermo Falconí</strong><br>
+                Loja - Ecuador<br>
+                ☎️ <strong>07 2593550</strong> (Opción 1 - Presencial)<br>
+                ☎️ <strong>07 2593550</strong> (Opción 2 - Distancia)<br>
+                📧 <strong>comunicacion@unl.edu.ec</strong><br>
+                📍 <a href="https://www.openstreetmap.org/?mlat=-4.03364&amp;mlon=-79.20311#map=17/-4.03364/-79.20311" 
+                    rel="noopener noreferer" 
+                    target="_blank" 
+                    style="color: #1e90ff; text-decoration: none;">
+                    <strong>Ver ubicación en el mapa</strong>
+                </a>
+            </div>
+        </div>
+
+        <div style="text-align: center; font-size: 12px; margin-top: 20px; color: #aaa; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px;">
+            © 2025 Universidad Nacional de Loja. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <script>
+        function mostrarSeccion(id, boton) {
+            // 1. Ocultar todas las secciones
+            var secciones = document.querySelectorAll('.seccion-contenido');
+            secciones.forEach(function(seccion) {
+                seccion.style.display = 'none';
+            });
+
+            // 2. Quitar la clase 'active' de todos los botones principales y submenús
+            var botones = document.querySelectorAll('.nav-btn, .dropdown-content button');
+            botones.forEach(function(btn) {
+                btn.classList.remove('active');
+            });
+
+            // 3. Mostrar la sección deseada
+            document.getElementById(id).style.display = 'block';
+
+            // 4. Activar visualmente el botón clickeado
+            if (boton) {
+                boton.classList.add('active');
+            }
+            
+            // 5. Scroll suave al inicio del contenido
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>
